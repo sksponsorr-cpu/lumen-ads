@@ -50,7 +50,7 @@ function vHome() {
     <div class="fb-post">
       <div class="fb-head"><span class="av"></span><div><b>Boutique de Kinshasa</b><small>Sponsorisé</small></div></div>
       <p>Magnifiques robes en pagne africain, confectionnées à la main. Qualité premium et livraison rapide à Kinshasa. WhatsApp : +243…</p>
-      <img class="fb-img" src="img/apercu-produit.jpg" alt="Exemple de publicité : vendeuse présentant des vêtements dans une boutique" width="480" height="268" loading="lazy">
+      <img class="fb-img" src="img/apercu-produit.jpg" alt="Exemple de publicité : vendeuse présentant des vêtements dans une boutique" width="480" height="496" loading="lazy">
       <div class="fb-cta"><span>Commandez en un clic sur WhatsApp</span><span class="wa">✆</span></div>
     </div>
     <span class="tag t1">Ciblage automatique optimisé</span>
