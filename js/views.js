@@ -11,7 +11,7 @@ function topBarHtml() {
     return `<button class="back" data-act="back" aria-label="Retour">←</button><div class="logo">Lumen Ads</div>`;
   }
   return `<div class="logo"><span class="mark">L</span>Lumen Ads</div>` +
-    (S.user ? "" : `<button class="bg" style="padding:8px 14px;border-radius:10px;font-weight:700" data-go="login">Connexion</button>`);
+    (S.user ? "" : `<button class="bg" style="padding:8px 14px;border-radius:10px;font-weight:700" data-go="login">Connexion</button><span class="lang">FR ▾</span>`);
 }
 
 function navHtml() {
@@ -28,16 +28,43 @@ function topupButtons() {
 }
 
 function vHome() {
+  const steps = [
+    ["Décrivez votre produit", "Parlez ou tapez en français"],
+    ["L'IA crée la campagne", "Texte, photo et ciblage automatique"],
+    ["Recevez des clients", "Appels et messages sur WhatsApp"]
+  ];
+  const pays = ["Orange Money", "MTN MoMo", "Wave", "Airtel Money", "M-Pesa"];
   return `
-<section>
-  <span class="badge">Publicité Facebook et Instagram</span>
-  <h1 style="margin-top:14px">Vendez plus sur Facebook, <span style="color:var(--b)">sans être expert</span></h1>
-  <p class="sub">Montrez votre produit en photo ou en vidéo. Lumen Ads prépare la publicité, choisit les pays et la lance.</p>
-  <div class="stack" style="margin-top:22px">
-    <button class="btn bp" data-go="login">Créer mon espace</button>
-    <button class="btn bs" data-go="login">J'ai déjà un compte</button>
+<section class="hero">
+  <span class="pill-soft">✨ La pub Facebook &amp; Instagram enfin accessible à tous</span>
+  <h1>Vendez plus sur Facebook &amp; Instagram, <span class="acc">sans être expert</span></h1>
+  <p class="sub center">Décrivez simplement votre produit en quelques mots ou parlez au micro. Lumen Ads crée, cible et lance vos campagnes automatiquement.</p>
+  <div class="hero-cta">
+    <button class="btn bp" data-go="login">Créer ma première publicité →</button>
+    <button class="btn bs voice" data-go="login">🎙 Dicter à la voix · Gratuit</button>
   </div>
-  <p class="mut" style="margin-top:18px;text-align:center">Vos budgets publicitaires sont payés à Meta. Nos frais de service sont affichés avant chaque lancement.</p>
+  <div class="checks"><span>✓ Zéro compétence requise</span><span>✓ Compatible Mobile Money</span><span>✓ En 2 minutes</span></div>
+
+  <div class="preview-card">
+    <div class="preview-label">Aperçu de votre publicité (générée en 1 clic)</div>
+    <div class="fb-post">
+      <div class="fb-head"><span class="av"></span><div><b>Boutique de Kinshasa</b><small>Sponsorisé</small></div></div>
+      <p>Magnifiques robes en pagne africain, confectionnées à la main. Qualité premium et livraison rapide à Kinshasa. WhatsApp : +243…</p>
+      <div class="fb-img" role="img" aria-label="Exemple de visuel produit à remplacer">Visuel produit</div>
+      <div class="fb-cta"><span>Commandez en un clic sur WhatsApp</span><span class="wa">✆</span></div>
+    </div>
+    <span class="tag t1">Ciblage automatique optimisé</span>
+    <span class="tag t2">Budget : à partir de 2 $ / jour</span>
+  </div>
+
+  <h2 class="h2">En 3 étapes simples</h2>
+  <div class="steps">
+    ${steps.map(([t, s], i) => `<div class="step"><span class="n">0${i + 1}</span><b>${t}</b><small>${s}</small></div>`).join("")}
+  </div>
+
+  <p class="mut small" style="margin-top:18px">Paiement sécurisé par Mobile Money</p>
+  <div class="pay">${pays.map((p) => `<span>${p}</span>`).join("")}</div>
+  <p class="trust">✓ Support 7j/7</p>
 </section>`;
 }
 
