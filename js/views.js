@@ -65,6 +65,9 @@ function vHome() {
   <p class="mut small" style="margin-top:18px">Paiement sécurisé par Mobile Money</p>
   <div class="pay">${pays.map((p) => `<span>${p}</span>`).join("")}</div>
   <p class="trust">✓ Support 7j/7</p>
+  <nav class="legal-links" aria-label="Informations légales">
+    <a href="legal/tarifs.html">Tarifs</a><a href="legal/faq.html">FAQ</a><a href="legal/conditions.html">Conditions</a><a href="legal/confidentialite.html">Confidentialité</a>
+  </nav>
 </section>`;
 }
 
