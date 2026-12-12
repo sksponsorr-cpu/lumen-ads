@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumen Ads</title>
+<meta name="claude:search" content="Maquette mobile-first d'une plateforme qui aide les petits e-commerçants africains à lancer une publicité Facebook à partir de la photo ou la vidéo de leur produit : tableau de bord, assistant en sept étapes, durée continue ou jusqu'à une date, portefeuille en dollars.">
+<style>
+:root{--b:#2446e0;--bd:#1b36b0;--bl:#eef2ff;--ink:#0f172a;--mut:#5b6478;--line:#e4e7ef;--soft:#f5f6fa;--ok:#0f9d6b;--okl:#e7f7f0;--wr:#9a4a00;--wrl:#fff6e5;--wrb:#f3d9a4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#e9ecf3;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:#fff;position:relative;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+@media (min-width:760px){body{padding:24px 0}.app{min-height:calc(100vh - 48px);border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(15,23,42,.12)}}
+.top{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5;min-height:58px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em;flex:1}
+.mark{width:26px;height:26px;border-radius:8px;background:var(--b);display:inline-grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.back{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:var(--soft)}
+.body{flex:1;padding:20px 20px 120px;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:800}
+h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mut);margin-top:8px}
+.mut{color:var(--mut);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.stack{display:grid;gap:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:12px;font-weight:700;font-size:16px;transition:background .2s,transform .15s}
+.btn:active{transform:scale(.985)}
+.bp{background:var(--b);color:#fff}.bp:hover{background:var(--bd)}
+.bp:disabled{background:#a5b4fc;cursor:not-allowed}
+.bs{background:#fff;border:1px solid var(--line)}
+.bg{background:var(--bl);color:var(--b)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bl);color:var(--b);white-space:nowrap}
+.pill.ok{background:var(--okl);color:var(--ok)}
+.pill.wr{background:var(--wrl);color:var(--wr)}
+.pill.gy{background:var(--soft);color:var(--mut)}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.field textarea{min-height:120px;resize:none}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #c7d2fe;border-color:var(--b)}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.err{color:#b42318;font-size:13px;margin-top:6px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;align-items:end;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:10}
+@media (min-width:760px){.nav{position:absolute;bottom:0}}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mut);padding:4px 0;font-weight:600}
+.nav button.on{color:var(--b)}
+.nav .ic{width:22px;height:22px;border-radius:7px;background:var(--soft);display:block}
+.nav button.on .ic{background:var(--b)}
+.nav .plus{width:52px;height:52px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:300;margin:0 auto;box-shadow:0 6px 16px rgba(36,70,224,.35);transform:translateY(-8px)}
+.bal{background:linear-gradient(135deg,#1b36b0,#2446e0);color:#fff;border-radius:18px;padding:20px}
+.bal .l{font-size:13px;opacity:.85}
+.bal .a{font-size:36px;font-weight:800;letter-spacing:-.02em;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.bal p{font-size:13px;opacity:.9}
+.bal .bt{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.bal .bt button{background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.bal .bt button.main{background:#fff;color:var(--b)}
+.prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 14px}
+.prog i{display:block;height:100%;background:var(--b);transition:width .6s ease}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--b);background:var(--bl);padding:4px 10px;border-radius:999px}
+.choice{display:grid;gap:12px}
+.choice button{text-align:left;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.choice button.on{border-color:var(--b);box-shadow:0 0 0 3px var(--bl)}
+.choice b{display:block}
+.choice small{color:var(--mut);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;background:#fff}
+.chip.on{background:var(--b);border-color:var(--b);color:#fff}
+.seg{display:grid;gap:8px}
+.seg.c3{grid-template-columns:repeat(3,1fr)}
+.seg.c2{grid-template-columns:1fr 1fr}
+.seg button{border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-weight:600;font-size:14px;background:#fff}
+.seg button.on{border-color:var(--b);color:var(--b);background:var(--bl)}
+.estimate{background:var(--soft);border-radius:14px;padding:16px}
+.estimate .r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px}
+.estimate .t{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-weight:800;font-size:17px}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.notice{border-radius:12px;padding:14px;font-size:14px;background:var(--wrl);border:1px solid var(--wrb);color:#7a4a08}
+.notice b{display:block;margin-bottom:4px}
+.media{border:2px dashed var(--line);border-radius:14px;background:var(--soft);overflow:hidden;cursor:pointer;text-align:center}
+.media.has{border-style:solid;border-color:var(--line);background:#000}
+.media img,.media video{width:100%;display:block;max-height:260px;object-fit:cover}
+.media .ph{padding:26px 16px;color:var(--mut);font-size:14px}
+.mic{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;text-align:left;background:#fff}
+.mic .dot{width:38px;height:38px;border-radius:50%;background:var(--bl);color:var(--b);display:grid;place-items:center;font-weight:800;flex:none}
+.mic.rec .dot{background:var(--b);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(36,70,224,.45)}100%{box-shadow:0 0 0 12px rgba(36,70,224,0)}}
+.fb{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.vid{aspect-ratio:16/9;border-radius:14px;background:linear-gradient(135deg,#1e2a52,#2446e0);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.vid span{background:rgba(255,255,255,.18);padding:10px 16px;border-radius:999px}
+.connected{display:inline-flex;align-items:center;gap:6px;background:var(--okl);color:var(--ok);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+.check{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.check.y{background:var(--okl);color:var(--ok)}
+.check.n{background:var(--soft);color:var(--mut)}
+.sl{display:flex;align-items:center;gap:12px;padding:10px 0}
+.sl i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-style:normal;font-weight:800;flex:none}
+.sl .ok{background:var(--okl);color:var(--ok)}
+.sl .now{background:var(--b);color:#fff}
+.sl .wait{background:var(--soft);color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border:0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpis .card{padding:14px}
+.kpis .v{font-size:20px;font-weight:800;margin-top:4px}
+.ad{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-align:left;width:100%}
+.ad.on{border-color:var(--b);box-shadow:0 0 0 3px var(--bl)}
+.ad .im{height:150px;background-size:cover;background-position:center;display:grid;place-items:center;color:var(--b);font-weight:800;font-size:13px}
+.ad .tx{padding:12px 14px}
+.ad .tx p{font-size:13px;color:var(--mut);margin-top:2px}
+.ok-circle{width:72px;height:72px;border-radius:50%;background:var(--okl);color:var(--ok);display:grid;place-items:center;font-size:34px;font-weight:800;margin:24px auto 18px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:30;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top" id="top"></header>
+  <main class="body" id="view"></main>
+  <nav class="nav" id="nav"></nav>
+  <input type="file" id="fileIn" accept="image/*,video/*" hidden>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const COUNTRIES=["RD Congo","Côte d'Ivoire","Sénégal","Cameroun","Bénin","Togo","Mali","Burkina Faso","Guinée","Gabon","Kenya","Nigeria","Ghana","Rwanda"];
+const FEE=n=>+(2+0.5*n).toFixed(2);
+const money=n=>"$"+Number(n).toFixed(2);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+
+const S={user:null,fbDone:false,profileDone:false,verified:false,method:null,balance:25,
+  campaigns:[{n:"Robes Wax Été",c:"Côte d'Ivoire, Sénégal",s:"active"},{n:"Beurre de karité pur",c:"RD Congo",s:"review"},{n:"Sacs en cuir",c:"Cameroun",s:"paused"}]};
+const W={s:0,mode:null,fb:false,file:null,fileType:null,fileUrl:null,desc:"",aiDesc:false,link:"",wa:"",price:"",
+  goal:"Ventes",countries:[],budget:10,durType:"continu",days:7,endDate:"",ad:null,an:0,anRun:false,rec:false};
+let route="home";
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2400)}
+function go(r){route=r;if(r==="wizard"){Object.assign(W,{s:0,mode:null,fb:false,file:null,fileUrl:null,fileType:null,desc:"",aiDesc:false,link:"",wa:"",price:"",goal:"Ventes",countries:[],budget:10,durType:"continu",days:7,endDate:"",ad:null,an:0,anRun:false})}
+  location.hash=r;render()}
+function days(){
+  if(W.durType==="continu") return 30;
+  if(!W.endDate) return 0;
+  const d=Math.ceil((new Date(W.endDate)-new Date())/86400000);
+  return Math.max(1,d);
+}
+function calc(){const d=days(),m=W.budget*d,f=FEE(W.countries.length);return {d,m,f,t:m+f}}
+
+/* ---------- Barres ---------- */
+function topBar(){
+  if(route==="wizard"){
+    const label=W.s<7?`Étape ${W.s+1} sur 7`:"Confirmation";
+    return `<button class="back" data-act="wback" aria-label="Retour">←</button><div class="logo" style="font-size:15px">Nouvelle campagne</div><span class="badge">${label}</span>`;
+  }
+  if(["login","fb","campaign"].includes(route)) return `<button class="back" data-act="back" aria-label="Retour">←</button><div class="logo">Lumen Ads</div>`;
+  return `<div class="logo"><span class="mark">L</span>Lumen Ads</div>`+(S.user?"":`<button class="bg" style="padding:8px 14px;border-radius:10px;font-weight:700" data-go="login">Connexion</button>`);
+}
+function navBar(){
+  if(!S.user||route==="wizard") return "";
+  const it=(r,l)=>`<button data-go="${r}" class="${route===r?"on":""}"><span class="ic"></span>${l}</button>`;
+  return it("dash","Accueil")+it("campaigns","Campagnes")+`<button class="plus" data-go="wizard" aria-label="Nouvelle campagne">+</button>`+it("wallet","Portefeuille")+it("profile","Profil");
+}
+
+/* ---------- Vues ---------- */
+function vHome(){return `
+<section>
+  <span class="badge">Publicité Facebook et Instagram</span>
+  <h1 style="margin-top:14px">Vendez plus sur Facebook, <span style="color:var(--b)">sans être expert</span></h1>
+  <p class="sub">Montrez votre produit en photo ou en vidéo. Lumen Ads prépare la publicité, choisit les pays et la lance.</p>
+  <div class="stack" style="margin-top:22px"><button class="btn bp" data-go="login">Créer mon espace</button><button class="btn bs" data-go="login">J'ai déjà un compte</button></div>
+  <p class="mut" style="margin-top:18px;text-align:center">Vos budgets publicitaires sont payés à Meta. Nos frais de service sont affichés avant chaque lancement.</p>
+</section>`}
+function vLogin(){return `
+<section>
+  <span class="badge">Créer mon espace</span>
+  <h1 style="margin-top:10px">Bienvenue</h1>
+  <p class="sub">Quelques informations pour sauvegarder votre boutique.</p>
+  <div class="stack" style="margin-top:22px">
+    <div class="field"><label for="em">Adresse e-mail</label><input id="em" type="email" placeholder="vous@exemple.com"></div>
+    <div class="field"><label for="sh">Nom de votre boutique</label><input id="sh" placeholder="Ma boutique"></div>
+    <div class="field"><label for="pw">Mot de passe</label><input id="pw" type="password" placeholder="8 caractères minimum"></div>
+    <button class="btn bp" data-act="signup">Continuer</button>
+  </div>
+</section>`}
+function stLabel(s){return {active:'<span class="pill ok">Diffusée</span>',review:'<span class="pill wr">En vérification Meta</span>',paused:'<span class="pill gy">En pause</span>'}[s]}
+function vDash(){
+  const checks=[["Compte créé",true],["Page Facebook connectée",S.fbDone],["Moyen de paiement publicitaire",!!S.method],["Profil complété",S.profileDone]];
+  const done=checks.filter(c=>c[1]).length;
+  return `
+<section>
+  <h1 style="font-size:24px">Bonjour, ${esc(S.user.shop)}</h1>
+  <p class="mut" style="margin-top:4px">Voici l'état de votre activité.</p>
+  ${S.verified?'<span class="pill ok" style="margin-top:10px">Compte vérifié</span>':""}
+  <div class="bal" style="margin-top:16px">
+    <div class="l">Solde plateforme</div>
+    <div class="a" id="bal">${money(S.balance)}</div>
+    <p>Sert à payer les services de la plateforme. Vos budgets publicitaires sont payés à Meta.</p>
+    <div class="bt"><button data-act="topup" data-v="5">$5</button><button data-act="topup" data-v="10">$10</button><button data-act="topup" data-v="20">$20</button><button data-act="topup" data-v="50">$50</button><button class="main" data-go="wallet">Recharger</button></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h2>Prochaines étapes</h2>
+    <div class="prog" style="margin-top:12px"><i style="width:${done/checks.length*100}%"></i></div>
+    ${checks.map(([t,ok])=>`<div class="row"><span>${t}</span><span class="pill ${ok?"ok":"gy"}">${ok?"Fait":"À faire"}</span></div>`).join("")}
+    ${done<checks.length?'<button class="btn bg" style="margin-top:12px" data-act="continue">Continuer</button>':""}
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="row" style="padding-top:0"><h2>Mes campagnes</h2><button data-go="campaigns" style="font-weight:700;color:var(--b)">Voir toutes</button></div>
+    ${S.campaigns.slice(0,3).map((c,i)=>`<div class="row" style="cursor:pointer" data-act="open" data-v="${i}"><div><b>${esc(c.n)}</b><div class="mut" style="font-size:13px">${esc(c.c)}</div></div>${stLabel(c.s)}</div>`).join("")}
+  </div>
+</section>`}
+function vCampaigns(){return `
+<section>
+  <h1>Mes campagnes</h1><p class="sub">Suivez chaque publicité.</p>
+  <div class="stack" style="margin-top:18px">
+    ${S.campaigns.map((c,i)=>`<div class="card" style="cursor:pointer" data-act="open" data-v="${i}"><div class="row" style="padding:0;border:0"><h2>${esc(c.n)}</h2>${stLabel(c.s)}</div><div class="mut" style="margin-top:4px">${esc(c.c)}</div></div>`).join("")}
+  </div>
+</section>`}
+function vCampaign(i){
+  const c=S.campaigns[i]; if(!c) return "";
+  const cur=c.s==="review"?1:2;
+  return `
+<section>
+  <div class="row" style="padding:0;border:0"><h1 style="font-size:24px">${esc(c.n)}</h1>${stLabel(c.s)}</div>
+  <p class="mut" style="margin-top:4px">${esc(c.c)}</p>
+  <div class="kpis" style="margin-top:16px">
+    <div class="card"><div class="mut">Personnes touchées</div><div class="v">${c.s==="active"?"18 420":"—"}</div></div>
+    <div class="card"><div class="mut">Commandes déclarées</div><div class="v">${c.s==="active"?"37":"—"}</div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h2>Avancement</h2>
+    <div class="sl"><i class="ok">✓</i><span>Paiement reçu</span></div>
+    <div class="sl"><i class="${cur===1?"now":"ok"}">${cur===1?"":"✓"}</i><span>Validation Meta</span></div>
+    <div class="sl"><i class="${cur===2?"now":"wait"}"></i><span>Diffusion</span></div>
+    ${c.s==="review"?'<div class="notice" style="margin-top:10px"><b>En cours de validation</b>Meta examine chaque publicité avant diffusion, généralement sous quelques heures et au maximum 24 heures.</div>':""}
+  </div>
+</section>`}
+function vWallet(){return `
+<section>
+  <h1>Portefeuille</h1><p class="sub">Votre solde sert à payer les services de la plateforme.</p>
+  <div class="bal" style="margin-top:18px"><div class="l">Solde plateforme</div><div class="a">${money(S.balance)}</div>
+    <div class="bt"><button data-act="topup" data-v="5">$5</button><button data-act="topup" data-v="10">$10</button><button data-act="topup" data-v="20">$20</button><button data-act="topup" data-v="50">$50</button></div></div>
+  <div class="card" style="margin-top:14px">
+    <h2>Moyen de paiement publicitaire</h2>
+    <p class="mut" style="margin:6px 0 14px">Le budget de vos campagnes est payé à Meta avec ce moyen. Vous l'ajoutez directement chez Meta.</p>
+    ${S.method?`<div class="row" style="padding:0"><b>${esc(S.method)}</b><span class="pill ok">Actif</span></div>`:'<button class="btn bs" data-act="addCard">Ajouter ma carte chez Meta</button>'}
+  </div>
+  <p class="hint" style="margin-top:12px">Carte virtuelle Lumen : bientôt disponible.</p>
+</section>`}
+function vProfile(){return `
+<section>
+  <h1>Profil</h1><p class="sub">Ces informations aident Claude à préparer des publicités justes et crédibles.</p>
+  <div class="stack" style="margin-top:18px">
+    <div class="field"><label>Nom de la boutique</label><input id="pShop" value="${esc(S.user.shop)}"></div>
+    <div class="field"><label>Lien de la boutique (facultatif)</label><input placeholder="https://"></div>
+    <div class="field"><label>Numéro WhatsApp (facultatif)</label><input placeholder="+243 ..."></div>
+    <div class="card"><div class="row" style="padding-top:0"><b>Vérification du compte</b>${S.verified?'<span class="pill ok">Vérifié</span>':'<span class="pill gy">Non vérifié</span>'}</div>
+      <p class="mut" style="margin:6px 0 12px">Facultatif. Un compte vérifié bénéficie d'une validation Meta prioritaire et d'un support dédié.</p>
+      ${S.verified?"":'<button class="btn bs" data-act="verify">Vérifier mon compte</button>'}</div>
+    <button class="btn bp" data-act="saveProfile">Enregistrer</button>
+  </div>
+</section>`}
+
+/* ---------- Assistant (7 étapes + confirmation) ---------- */
+function vWizard(){
+  const s=W.s, c=calc();
+  const prog=`<div class="prog"><i style="width:${Math.min(s+1,7)/7*100}%"></i></div>`;
+  const bodies={
+  0:`<h1>Nouvelle campagne</h1><p class="sub">Vous avez déjà votre produit, ou vous voulez de l'aide pour le décrire ?</p>
+    <div class="choice" style="margin-top:20px">
+      <button class="${W.mode==="own"?"on":""}" data-act="mode" data-v="own"><b>J'ai déjà mon produit</b><small>Ajoutez une photo ou une vidéo, Claude écrit le reste.</small></button>
+      <button class="${W.mode==="help"?"on":""}" data-act="mode" data-v="help"><b>Aidez-moi à le décrire</b><small>Claude vous guide pas à pas.</small></button>
+    </div>
+    <div class="stack" style="margin-top:22px"><button class="btn bp" data-act="next" ${W.mode?"":"disabled"}>Continuer</button></div>`,
+
+  1:`<h1>Connecter votre page Facebook</h1><p class="sub">Vos publicités seront diffusées au nom de votre page. Rien n'est publié sans votre accord.</p>
+    <div class="vid" style="margin-top:20px" data-act="video"><span>▶ Voir le guide en 1 minute</span></div>
+    <div class="fb" style="margin-top:14px"><b>Autorisations demandées</b>
+      <div class="mut" style="margin-top:8px">✓ Gérer vos publicités<br>✓ Lire vos pages et vos résultats</div></div>
+    <div style="margin-top:14px">${W.fb?'<span class="connected">● Compte connecté</span>':'<span class="mut">Pas encore connecté.</span>'}</div>
+    <div class="stack" style="margin-top:22px">${W.fb?'<button class="btn bp" data-act="next">Continuer</button>':'<button class="btn bp" data-act="fbConnect">Connecter mon compte Facebook</button>'}</div>`,
+
+  2:`<h1>Votre produit</h1><p class="sub">${W.mode==="help"?"Ajoutez une photo ou une vidéo, Claude écrit la description pour vous.":"Ajoutez la photo ou la vidéo de votre produit."}</p>
+    <div class="stack" style="margin-top:20px">
+      <div class="media ${W.fileUrl?"has":""}" data-act="pickFile">
+        ${W.fileUrl?(W.fileType==="video"?`<video src="${W.fileUrl}" controls muted playsinline></video>`:`<img src="${W.fileUrl}" alt="Votre produit">`):'<div class="ph"><b style="color:var(--ink)">Ajouter une photo ou une vidéo</b><br>Touchez pour choisir un fichier</div>'}
+      </div>
+      ${W.fileUrl&&!W.aiDesc?'<button class="btn bs" data-act="aiDesc">Écrire la description avec Claude</button>':""}
+      ${W.aiDesc?'<div class="hint" style="color:var(--ok);font-weight:600">Description écrite par Claude à partir de votre visuel. Vous pouvez la modifier.</div>':""}
+      <div class="field"><label for="desc">Description du produit</label>
+        <textarea id="desc" placeholder="Ex. Robes en pagne faites main à Kinshasa, livraison rapide">${esc(W.desc)}</textarea>
+        ${W.desc.length&&W.desc.trim().length<10?'<div class="err">Ajoutez quelques mots de plus.</div>':""}</div>
+      <button class="mic ${W.rec?"rec":""}" data-act="dictate"><span class="dot">●</span><span><b>Dicter par la voix</b><br><span class="mut" style="font-size:13px">Parlez, nous écrivons pour vous</span></span></button>
+      <div class="field"><label for="link">Lien de la boutique (facultatif)</label><input id="link" value="${esc(W.link)}" placeholder="https://"></div>
+      <div class="field"><label for="wa">Numéro WhatsApp (facultatif)</label><input id="wa" value="${esc(W.wa)}" placeholder="+243 ..."></div>
+      <div class="field"><label for="price">Prix de vente (facultatif)</label><input id="price" value="${esc(W.price)}" placeholder="Ex. 15 000 FCFA"></div>
+    </div>
+    <div class="stack" style="margin-top:22px"><button class="btn bp" data-act="next" ${W.desc.trim().length>=10?"":"disabled"}>Continuer</button></div>`,
+
+  3:`<h1>Objectif et pays</h1><p class="sub">Choisissez ce que vous voulez obtenir. Claude choisit l'audience pour vous.</p>
+    <div class="field" style="margin-top:18px"><label>Objectif</label>
+      <div class="seg c3">${["Ventes","Trafic","Notoriété"].map(g=>`<button class="${W.goal===g?"on":""}" data-act="goal" data-v="${g}">${g}</button>`).join("")}</div></div>
+    <div class="field"><label>Pays où diffuser</label>
+      <div class="chips">${COUNTRIES.map(x=>`<button class="chip ${W.countries.includes(x)?"on":""}" data-act="country" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>
+    <div class="field"><label for="budget">Budget par jour : <b id="bv">${money(W.budget)}</b></label>
+      <input id="budget" type="range" min="5" max="100" step="5" value="${W.budget}" style="padding:0;accent-color:var(--b)"></div>
+    <div class="field"><label>Durée de la publicité</label>
+      <div class="seg c2"><button class="${W.durType==="continu"?"on":""}" data-act="dur" data-v="continu">Continue</button><button class="${W.durType==="date"?"on":""}" data-act="dur" data-v="date">Jusqu'à une date</button></div>
+      ${W.durType==="date"?`<input id="endDate" type="date" value="${W.endDate}" style="margin-top:10px;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px" min="${new Date(Date.now()+86400000).toISOString().slice(0,10)}">`:'<div class="hint">La publicité tourne jusqu\'à ce que vous l\'arrêtiez.</div>'}
+    </div>
+    <div class="estimate" style="margin-top:16px">
+      <div class="r"><span>Budget publicitaire (payé à Meta)</span><span id="e1">${W.durType==="continu"?"par jour : "+money(W.budget):money(c.m)}</span></div>
+      <div class="r"><span>Frais de service (solde plateforme)</span><span>${money(c.f)}</span></div>
+      <div class="r t"><span>Total estimé</span><span>${W.durType==="continu"?"selon la durée":money(c.t)}</span></div>
+    </div>
+    <p class="note">Frais de service : 2 $ de base, plus 0,50 $ par pays. Estimation indicative : le coût réel dépend des résultats.</p>
+    <div class="stack" style="margin-top:22px"><button class="btn bp" data-act="next" ${W.countries.length&&(W.durType==="continu"||W.endDate)?"":"disabled"}>Continuer</button></div>`,
+
+  4:`<h1>Analyse en cours</h1><p class="sub">Claude prépare votre campagne sur mesure.</p>
+    <div class="card" style="margin-top:20px">
+      ${["Analyse du produit","Choix des pays et de l'audience","Préparation des créations","Estimation du coût"].map((t,i)=>{
+        const k=i<W.an?"ok":i===W.an?"now":"wait";
+        const lbl=i<W.an?"Terminé":i===W.an?"En cours…":"En attente";
+        return `<div class="sl"><i class="${k}">${i<W.an?"✓":""}</i><span style="flex:1">${t}</span><span class="mut" style="font-size:13px">${lbl}</span></div>`}).join("")}
+      <div class="prog" style="margin-top:12px"><i style="width:${Math.min(W.an,4)/4*100}%"></i></div>
+    </div>
+    ${W.an>=4?`<div class="card" style="margin-top:14px">
+      <div class="row" style="padding-top:0"><span class="mut">Pays retenus</span><b>${esc(W.countries.join(", "))}</b></div>
+      <div class="row"><span class="mut">Audience proposée</span><b>Adultes 25 à 45 ans</b></div>
+      <div class="row"><span class="mut">Coût estimé</span><b>${money(c.t)}</b></div>
+      <p class="note" style="margin-top:8px">Claude a choisi cette audience d'après votre produit. Vous pourrez la modifier.</p></div>`:""}
+    <div class="stack" style="margin-top:22px"><button class="btn bp" data-act="next" ${W.an>=4?"":"disabled"}>Voir les créations</button></div>`,
+
+  5:`<h1>Choisissez votre publicité</h1><p class="sub">Sélectionnez la proposition qui vous convient.</p>
+    <div class="stack" style="margin-top:20px">
+      ${adVariants().map((a,i)=>`<button class="ad ${W.ad===i?"on":""}" data-act="ad" data-v="${i}">
+        <div class="im" style="${W.fileUrl&&W.fileType==="image"?`background-image:url('${W.fileUrl}')`:`background:${a.bg}`}">${W.fileUrl&&W.fileType==="image"?"":"Visuel de votre produit"}</div>
+        <div class="tx"><b>${esc(a.h)}</b><p>${esc(a.p)}</p></div></button>`).join("")}
+    </div>
+    <div class="stack" style="margin-top:22px"><button class="btn bp" data-act="next" ${W.ad!==null?"":"disabled"}>Continuer</button></div>`,
+
+  6:`<h1>Vérifiez et lancez</h1><p class="sub">Tout est prêt pour diffuser votre publicité.</p>
+    <div class="card" style="margin-top:20px">
+      <div class="row" style="padding-top:0"><span class="mut">Produit</span><b>${esc(W.desc.slice(0,28))}${W.desc.length>28?"…":""}</b></div>
+      <div class="row"><span class="mut">Pays</span><b>${esc(W.countries.join(", "))}</b></div>
+      <div class="row"><span class="mut">Objectif</span><b>${W.goal}</b></div>
+      <div class="row"><span class="mut">Durée</span><b>${W.durType==="continu"?"Continue":"Jusqu'au "+W.endDate}</b></div>
+      <div class="row"><span class="mut">Budget publicitaire (Meta)</span><b>${W.durType==="continu"?money(W.budget)+" / jour":money(c.m)}</b></div>
+      <div class="row"><span class="mut">Frais de service (solde)</span><b>${money(c.f)}</b></div>
+    </div>
+    ${S.balance<c.f?`<div class="notice" style="margin-top:14px"><b>Rechargez votre solde pour continuer</b>Votre solde actuel est de ${money(S.balance)}. Il faut ${money(c.f)} pour les frais de service.<div style="margin-top:10px"><button class="btn bs" style="padding:10px" data-go="wallet">Recharger</button></div></div>`:""}
+    ${S.balance>=c.f&&!S.method?`<div class="notice" style="margin-top:14px"><b>Ajoutez un moyen de paiement</b>Le budget publicitaire est payé à Meta par ce moyen.<div style="margin-top:10px"><button class="btn bs" style="padding:10px" data-go="wallet">Ajouter ma carte chez Meta</button></div></div>`:""}
+    <div class="stack" style="margin-top:22px">${S.balance>=c.f&&S.method?'<button class="btn bp" data-act="launch">Lancer ma campagne</button>':""}</div>`,
+
+  7:`<div class="ok-circle">✓</div>
+    <h1 style="text-align:center;font-size:24px">Votre campagne est envoyée à Meta</h1>
+    <div style="text-align:center;margin-top:12px"><span class="pill wr">En vérification</span></div>
+    <p class="mut" style="text-align:center;margin-top:12px">La diffusion démarre généralement sous 24 heures. Vous recevrez un message dès la validation.</p>
+    <div class="card" style="margin-top:22px"><div class="row" style="padding-top:0"><span class="mut">Campagne</span><b>${esc(W.desc.slice(0,26))}</b></div>
+      <div class="row"><span class="mut">Budget</span><b>${money(W.budget)} / jour ${W.durType==="continu"?"(continu)":"jusqu'au "+W.endDate}</b></div></div>
+    <div class="stack" style="margin-top:22px"><button class="btn bp" data-go="campaigns">Voir mes campagnes</button></div>`
+  };
+  return prog+bodies[s];
+}
+function adVariants(){
+  const n=W.desc.split(" ").slice(0,3).join(" ")||"Votre produit";
+  return [
+    {h:"Découvrez "+n,p:"Une solution pensée pour votre quotidien.",bg:"linear-gradient(135deg,#c7d2fe,#e0e7ff)"},
+    {h:"Commandez "+n,p:"Commande simple, livraison rapide.",bg:"linear-gradient(135deg,#dbeafe,#eef2ff)"},
+    {h:"Nouveauté : "+n,p:"Des clients satisfaits. Découvrez pourquoi.",bg:"linear-gradient(135deg,#e0e7ff,#f5f6fa)"}
+  ];
+}
+
+/* ---------- Rendu ---------- */
+function render(){
+  const h=(location.hash||"#home").slice(1);
+  if(["home","login","dash","wizard","campaigns","wallet","profile"].includes(h)) route=h;
+  if(route==="campaign") route="campaign";
+  const protectedRoutes=["dash","wizard","campaigns","wallet","profile","campaign"];
+  if(protectedRoutes.includes(route)&&!S.user) route="login";
+  $("#top").innerHTML=topBar();
+  $("#nav").innerHTML=navBar();
+  $("#nav").style.display=S.user&&route!=="wizard"?"grid":"none";
+  let html;
+  if(route==="home") html=vHome();
+  else if(route==="login") html=vLogin();
+  else if(route==="dash") html=vDash();
+  else if(route==="wizard") html=vWizard();
+  else if(route==="campaigns") html=vCampaigns();
+  else if(route==="campaign") html=vCampaign(OPEN);
+  else if(route==="wallet") html=vWallet();
+  else if(route==="profile") html=vProfile();
+  else html=vHome();
+  $("#view").innerHTML=html;
+  window.scrollTo(0,0);
+  if(route==="dash") animateBal();
+  if(route==="wizard"&&W.s===4) runAnalysis();
+}
+let OPEN=0;
+function animateBal(){const el=$("#bal");if(!el)return;const to=S.balance,t0=performance.now();
+  (function f(n){const p=Math.min((n-t0)/900,1),e=1-Math.pow(1-p,3);el.textContent=money(to*e);if(p<1)requestAnimationFrame(f)})(t0)}
+function runAnalysis(){
+  if(W.anRun) return; W.anRun=true;
+  const step=()=>{ if(route!=="wizard"||W.s!==4){W.anRun=false;return}
+    if(W.an<4){W.an++;render();setTimeout(step,900)}else{W.anRun=false}};
+  setTimeout(step,300);
+}
+function readFields(){
+  const v=id=>{const e=document.getElementById(id);return e?e.value:null};
+  if(v("desc")!==null) W.desc=v("desc");
+  if(v("link")!==null) W.link=v("link");
+  if(v("wa")!==null) W.wa=v("wa");
+  if(v("price")!==null) W.price=v("price");
+  if(v("endDate")!==null) W.endDate=v("endDate");
+  if(v("budget")!==null) W.budget=+v("budget");
+}
+
+/* ---------- Événements ---------- */
+document.addEventListener("input",e=>{
+  if(e.target.id==="budget"){W.budget=+e.target.value;const c=calc();
+    $("#bv")&&($("#bv").textContent=money(W.budget));
+    const e1=$("#e1");if(e1)e1.textContent=W.durType==="continu"?"par jour : "+money(W.budget):money(c.m);
+  }
+  if(e.target.id==="desc"){W.desc=e.target.value;const b=document.querySelector('[data-act="next"]');if(W.s===2&&b)b.disabled=W.desc.trim().length<10}
+  if(e.target.id==="endDate") W.endDate=e.target.value;
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="endDate"){W.endDate=e.target.value;render()}
+});
+document.getElementById("fileIn").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return;
+  if(W.fileUrl) URL.revokeObjectURL(W.fileUrl);
+  W.file=f;W.fileType=f.type.startsWith("video")?"video":"image";W.fileUrl=URL.createObjectURL(f);
+  toast(W.fileType==="video"?"Vidéo ajoutée":"Photo ajoutée");render();
+});
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-go],[data-act]");if(!t)return;
+  if(t.dataset.go){
+    if(t.dataset.go==="login"&&S.user){go("dash");return}
+    go(t.dataset.go);return;
+  }
+  const a=t.dataset.act,v=t.dataset.v;
+  if(a==="signup"){
+    const em=$("#em").value.trim(),sh=$("#sh").value.trim(),pw=$("#pw").value;
+    if(!em.includes("@")||!sh||pw.length<8){toast("Vérifiez l'e-mail, la boutique et le mot de passe.");return}
+    S.user={email:em,shop:sh};toast("Espace créé");go("dash");return;
+  }
+  if(a==="back"){history.length>1?history.back():go("dash");return}
+  if(a==="wback"){ if(W.s===0){go("dash");return} readFields(); W.s=Math.max(0,W.s-1); render(); return }
+  if(a==="next"){ readFields(); W.s=Math.min(7,W.s+1); render(); return }
+  if(a==="mode"){W.mode=v;render();return}
+  if(a==="video"){toast("Le guide vidéo sera disponible à la mise en ligne");return}
+  if(a==="fbConnect"){toast("Connexion à Facebook…");setTimeout(()=>{W.fb=true;S.fbDone=true;render();toast("Compte Facebook connecté")},900);return}
+  if(a==="pickFile"){document.getElementById("fileIn").click();return}
+  if(a==="aiDesc"){
+    W.aiDesc=true;
+    W.desc=W.fileType==="video"?"Vidéo de présentation du produit : mise en valeur de ses caractéristiques principales, pour une clientèle qui cherche un article de qualité avec livraison rapide.":"Produit présenté sur photo, mis en valeur pour une clientèle qui cherche un article de qualité avec livraison rapide.";
+    render();toast("Description écrite par Claude");return;
+  }
+  if(a==="dictate"){dictate();return}
+  if(a==="goal"){W.goal=v;render();return}
+  if(a==="dur"){readFields();W.durType=v;render();return}
+  if(a==="country"){readFields();const i=W.countries.indexOf(v);i>-1?W.countries.splice(i,1):W.countries.push(v);render();return}
+  if(a==="ad"){W.ad=+v;render();return}
+  if(a==="launch"){
+    const c=calc();
+    if(S.balance<c.f){toast("Solde insuffisant");return}
+    S.balance=+(S.balance-c.f).toFixed(2);
+    S.campaigns.unshift({n:W.desc.slice(0,26)||"Nouvelle campagne",c:W.countries.join(", "),s:"review"});
+    W.s=7;render();return;
+  }
+  if(a==="open"){OPEN=+v;go("campaign");return}
+  if(a==="topup"){S.balance=+(S.balance+ +v).toFixed(2);toast("Solde rechargé de "+money(v));render();return}
+  if(a==="addCard"){S.method="Carte bancaire ••4242";toast("Moyen de paiement ajouté");render();return}
+  if(a==="continue"){go(S.method?"dash":"wallet");return}
+  if(a==="verify"){S.verified=true;toast("Compte vérifié. Vos avantages sont activés.");render();return}
+  if(a==="saveProfile"){S.profileDone=true;S.user.shop=$("#pShop").value||S.user.shop;toast("Profil enregistré");return}
+});
+function dictate(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast("Dictée non disponible sur ce navigateur.");return}
+  const r=new SR();r.lang="fr-FR";r.interimResults=false;W.rec=true;render();
+  r.onresult=ev=>{W.desc=(W.desc+" "+ev.results[0][0].transcript).trim();W.rec=false;render()};
+  r.onerror=()=>{W.rec=false;render();toast("La dictée n'a pas fonctionné.")};
+  r.onend=()=>{W.rec=false;render()};
+  r.start();
+}
+window.addEventListener("hashchange",render);
+if(!location.hash)location.hash="#home";
+render();
+</script>
+</body>
+</html>
